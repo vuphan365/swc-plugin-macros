@@ -1,0 +1,26 @@
+{
+  "name": "@swc/plugin-macros",
+  "version": "0.1.0",
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
+  },
+  "description": "SWC plugin scaffold for babel-style macros",
+  "main": "swc_plugin_macros.wasm",
+  "scripts": {
+    "prepack": "pnpm run build",
+    "build": "RUSTFLAGS='--cfg swc_ast_unknown' cargo build --release --target wasm32-wasip1 && cp target/wasm32-wasip1/release/swc_plugin_macros.wasm .",
+    "build:debug": "RUSTFLAGS='--cfg swc_ast_unknown' cargo build --target wasm32-wasip1 && cp target/wasm32-wasip1/debug/swc_plugin_macros.wasm .",
+    "test": "pnpm run build:debug && vitest run --testTimeout=0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/swc-project/plugins.git",
+    "directory": "packages/macros"
+  },
+  "license": "Apache-2.0",
+  "preferUnplugged": true,
+  "dependencies": {
+    "@swc/counter": "^0.1.3"
+  }
+}

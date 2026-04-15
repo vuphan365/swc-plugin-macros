@@ -1,0 +1,21 @@
+[package]
+description = "AST transform for swc-plugin-macros import detection"
+include     = ["Cargo.toml", "src/**/*.rs"]
+name        = "swc_plugin_macros_transform"
+authors      = ["swc-plugin-macros contributors"]
+edition      = "2021"
+homepage     = "https://github.com/swc-project/plugins"
+license      = "Apache-2.0"
+repository   = "https://github.com/swc-project/plugins.git"
+rust-version = "1.70"
+version      = "0.1.0"
+
+[dependencies]
+regex          = { version = "1.10.4", default-features = false, features = ["std", "perf"] }
+serde          = { version = "1.0.203", features = ["derive"] }
+swc_common     = "21.0.0"
+swc_ecma_ast   = "23.0.0"
+swc_ecma_visit = "23.0.0"
+
+[lints.rust]
+unexpected_cfgs = { level = "warn", check-cfg = ['cfg(swc_ast_unknown)'] }
